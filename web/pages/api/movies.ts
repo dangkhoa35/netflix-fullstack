@@ -4,7 +4,9 @@ import { prisma } from "../../libs/prismadb";
 const BACKEND_API_URL = process.env.BACKEND_API_URL || "http://localhost:5000";
 const ALLOWED_SORT_FIELDS = new Set(["createdAt", "updatedAt", "title", "releaseDate", "duration"]);
 const EVENTS_COLLECTION = "movie_engagement_events";
-const ALLOWED_ORIGINS = new Set(["http://localhost:3000", "http://localhost:3002"]);
+const ALLOWED_ORIGINS = process.env.ALLOWED_ORIGINS 
+  ? new Set(process.env.ALLOWED_ORIGINS.split(',')) 
+  : new Set(["http://localhost:3000", "http://localhost:3002"]);
 
 const toNonNegativeInt = (raw: unknown): number | null => {
   if (typeof raw === "number" && Number.isFinite(raw) && raw >= 0) return Math.floor(raw);
